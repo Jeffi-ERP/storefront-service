@@ -7,3 +7,5 @@
 .github/workflows/pr-checks.yml
 .github/workflows/pr-gate.yml
 LICENSE
+docs/CODE_STYLE.md
+graphify-out/graph.json

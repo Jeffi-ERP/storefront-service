@@ -31,6 +31,7 @@ Then follow [Set up the workspace](https://github.com/Jeffi-ERP/.github/blob/mai
 
 | Stage | Check | Command (from the workspace root) |
 |---|---|---|
+| PR checks (after `ok-to-test`) | Conventions | `node scripts/check-conventions.mjs --repo storefront-service` |
 | PR checks (after `ok-to-test`) | Lint | `npx next lint storefront-service` |
 | PR checks (after `ok-to-test`) | Type check | `npx tsc --noEmit -p storefront-service/tsconfig.typecheck.json` |
 | PR checks (after `ok-to-test`) | Unit tests | `npx vitest run --project storefront --passWithNoTests` |
