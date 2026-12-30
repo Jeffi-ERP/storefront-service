@@ -1,4 +1,4 @@
-# Managed from AloysJehwin/Jeffi_Stores (oss/templates); changes here are overwritten by the next export.
+# Managed from AloysJehwin/Jeffi_Stores (infra/oss/templates); changes here are overwritten by the next export.
 #
 # Nothing runs when a PR is opened. A maintainer adds the `ok-to-test` label after reading the change; that runs the
 # checks below with a read-only token and no secrets. "PR checks" (the last job) is the required status: it

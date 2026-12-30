@@ -1,4 +1,4 @@
-<!-- Managed from AloysJehwin/Jeffi_Stores (oss/templates); edits here are overwritten by the next export. -->
+<!-- Managed from AloysJehwin/Jeffi_Stores (infra/oss/templates); edits here are overwritten by the next export. -->
 <p align="center"><a href="https://github.com/Jeffi-ERP"><img src="https://raw.githubusercontent.com/Jeffi-ERP/.github/main/assets/jeffi-erp-logo.svg" width="64" alt="Jeffi ERP"></a></p>
 
 # storefront-service
@@ -24,19 +24,19 @@ npm run setup -- --creds offline       # clones every Jeffi ERP repo, then the d
 3. When both pass, a maintainer squash-merges it. The merge runs pre-build and build, then waits for a maintainer to approve the promotion.
 4. After approval the change is opened as a pull request on [AloysJehwin/Jeffi_Stores](https://github.com/AloysJehwin/Jeffi_Stores) and ships with a later release. While an earlier change from this repo is still open there, it joins that pull request as its own commit, author kept, and the review starts again. The export from that release brings it back here.
 
-`.github/`, `LICENSE`, `docs/CODE_STYLE.md` and the code map in `graphify-out/` (and `oss/` and `CLAUDE.md` in workspace) come from AloysJehwin/Jeffi_Stores, and Guard rejects pull requests that change them. Open an issue for those instead.
+`.github/`, `LICENSE`, `infra/docs/CODE_STYLE.md` and the code map in `graphify-out/` (and `oss/` and `CLAUDE.md` in workspace) come from AloysJehwin/Jeffi_Stores, and Guard rejects pull requests that change them. Open an issue for those instead.
 
 ## Checks
 
 | Stage | Check | Command (from the workspace root) |
 |---|---|---|
-| PR checks (after `ok-to-test`) | Conventions | `node scripts/check-conventions.mjs --repo storefront-service` |
+| PR checks (after `ok-to-test`) | Conventions | `node infra/scripts/check-conventions.mjs --repo storefront-service` |
 | PR checks (after `ok-to-test`) | Lint | `npx next lint storefront-service` |
 | PR checks (after `ok-to-test`) | Type check | `npx tsc --noEmit -p storefront-service/tsconfig.typecheck.json` |
-| PR checks (after `ok-to-test`) | Unit tests | `npx vitest run --project storefront --passWithNoTests` |
+| PR checks (after `ok-to-test`) | Unit tests | `npx vitest run --config infra/vitest.config.ts --project storefront --passWithNoTests` |
 | Pre-build (after merge) | Lint | `npx next lint storefront-service` |
 | Pre-build (after merge) | Type check | `npx tsc --noEmit -p storefront-service/tsconfig.typecheck.json` |
-| Build (after merge) | Unit tests | `npx vitest run --project storefront --passWithNoTests` |
+| Build (after merge) | Unit tests | `npx vitest run --config infra/vitest.config.ts --project storefront --passWithNoTests` |
 | Build (after merge) | Build | `npm run build:storefront` |
 
 Run a stage locally from the workspace root: `node oss/checks.mjs storefront-service pr`.
